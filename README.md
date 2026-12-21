@@ -15,7 +15,7 @@ npm install gridline
 
 ## Quick start
 
-In an app with a bundler that handles CSS imports, import the stylesheet in your entry file:
+If your bundler supports CSS imports, add the stylesheet to your app's entry file:
 
 ```js
 import 'gridline';
@@ -47,7 +47,7 @@ body {
 }
 ```
 
-If you load styles through Sass, use the packaged CSS path instead of the JavaScript import:
+If you load styles through Sass, use the packaged CSS file instead of the JavaScript import:
 
 ```scss
 @use "gridline/dist/index.css" as *;
@@ -60,11 +60,11 @@ Add modifier classes alongside `.gridline`.
 | Class | Effect |
 | --- | --- |
 | `.gridline` | Full-width flex container. |
-| `.gridline--center` | Centers the container in the viewport. |
+| `.gridline--center` | Centers the container horizontally within its containing block. |
 | `.gridline--left` | Aligns the container to the left edge of the layout. |
 | `.gridline--right` | Aligns the container to the right edge of the layout. |
 | `.gridline--scrolling` | Enables horizontal scrolling when the inner content overflows. Requires an inner scrolling block; see [Horizontal scrolling](#horizontal-scrolling). |
-| `.gridline--collapse` | Removes the grid's flex layout and column sizing so children use normal document flow. |
+| `.gridline--collapse` | Disables the grid's flex layout and column sizing. Other modifier and edge styles can still apply. |
 
 ## Styling
 
@@ -73,12 +73,12 @@ Add modifier classes alongside `.gridline`.
 | Variable | Set on | Default | Value |
 | --- | --- | --- | --- |
 | `--gridline-width` | `.gridline` | `100%` | Layout width, such as `1200px` or `100%`. |
-| `--gridline-padding` | `.gridline` | `20px` | Outer space used in the layout calculation, such as `20px` or `2vw`. |
+| `--gridline-padding` | `.gridline` | `20px` | Outer spacing used to calculate the layout width, such as `20px` or `2vw`. |
 | `--gridline-gap` | `.gridline` | `20px` | Gap between columns. Use `0px` to remove it. |
-| `--gridline-column` | Direct child | `12` | Column span; accepts integers or decimals. |
+| `--gridline-column` | Direct child | `12` | Number of columns to span; accepts integers or decimals. |
 | `--gridline-offset` | Direct child | `0` | Offset to the right, in columns; accepts integers or decimals. |
 
-Set these properties in your own selectors or inline on a column:
+Set these properties in your CSS or inline on a column:
 
 ```html
 <div class="gridline gridline--center">
@@ -90,7 +90,7 @@ Set these properties in your own selectors or inline on a column:
 
 ### Extend a column to the viewport edge
 
-With `.gridline--center`, `.gridline--left`, or `.gridline--right`, add `.edge` to a column to extend it toward the viewport edge. The first child extends left; a following child extends right. The selector matches any class name containing `edge`.
+With `.gridline--center`, `.gridline--left`, or `.gridline--right`, add `.edge` to a column to extend it toward the viewport edge. The first child extends to the left; any later child extends to the right. Any class name containing `edge` matches.
 
 ```html
 <div class="gridline gridline--center">
@@ -101,7 +101,7 @@ With `.gridline--center`, `.gridline--left`, or `.gridline--right`, add `.edge` 
 
 ### Horizontal scrolling
 
-Use `.gridline--scrolling` on the outer container and `.scrolling` on an inner block. The inner selector also accepts class names containing `scrolling`.
+Add `.gridline--scrolling` to the outer container and `.scrolling` to an inner block. The inner block can also use any class name containing `scrolling`.
 
 With the stylesheet loaded as shown above:
 
@@ -129,4 +129,4 @@ With the stylesheet loaded as shown above:
 
 ## License
 
-MIT
+[MIT](./LICENSE)
