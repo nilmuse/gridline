@@ -1,9 +1,9 @@
 {
   "name": "gridline",
-  "version": "3.0.2",
-  "description": "Flexbox grid system to build layouts",
+  "version": "3.0.3",
+  "description": "Responsive 12-column Flexbox grid system powered by CSS custom properties.",
   "type": "module",
-  "author": "Maxim <m@nilmuse.com>",
+  "author": "Max Gordeev <m@nilmuse.com>",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -57,15 +57,15 @@
     "vite": "7.3.0"
   },
   "keywords": [
-    "grid",
     "flexbox",
-    "layout",
-    "css",
-    "scss",
-    "responsive",
+    "flexbox-grid",
+    "flexbox grid",
+    "grid-system",
+    "responsive-grid",
     "12-column",
-    "bem",
-    "utilities",
-    "design"
+    "css-layout",
+    "css-variables",
+    "css",
+    "scss"
   ]
 }
