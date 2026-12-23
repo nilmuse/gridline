@@ -1,9 +1,9 @@
 {
   "name": "gridline",
-  "version": "3.0.3",
+  "version": "3.0.4",
   "description": "Responsive 12-column Flexbox grid system powered by CSS custom properties.",
   "type": "module",
-  "author": "Max Gordeev <m@nilmuse.com>",
+  "author": "Max Efremov <m@nilmuse.com>",
   "license": "MIT",
   "repository": {
     "type": "git",
